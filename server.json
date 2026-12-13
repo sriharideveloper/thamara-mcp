@@ -2,9 +2,16 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.sriharideveloper/thamara-mcp",
   "title": "Thamara Risk Oracle MCP",
-  "description": "Calibrated multi-horizon return quantiles, worst-5% CVaR tail bounds, drawdown probabilities, and cash-gated Mean-CVaR portfolio weights for bots and coding agents.",
+  "description": "Calibrated financial risk quantiles, CVaR, crash odds & Mean-CVaR weights over MCP.",
   "version": "1.0.0",
   "websiteUrl": "https://thamara.onrender.com/",
+  "icons": [
+    {
+      "src": "https://thamara.onrender.com/logo.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
   "repository": {
     "url": "https://github.com/sriharideveloper/thamara-mcp",
     "source": "github"
