@@ -39,11 +39,11 @@ def main() -> None:
         assert ThamaraClient.verify_hash(fc), "Integrity check failed: forecast_hash mismatch"
 
         h64 = fc["horizons"]["h64"]
-        p_dd2 = h64["p_drawdown"]["ge_2pct"]
+        p_dd2 = h64["p_drawdown"]["0.02"]
         cvar_95 = h64["cvar_95"]
-        allow_leverage = (p_dd2 < 0.20) and (cvar_95 > -0.05)
+        allow_leverage = (p_dd2 < 0.20) and (cvar_95 < 0.05)
 
-        print(f"[Forecast] h64 p_dd>=2%: {p_dd2:.1%} | CVaR95: {cvar_95:.2%} | Allow trade: {allow_leverage}")
+        print(f"[Forecast] h64 p_dd>=2%: {p_dd2:.1%} | CVaR95 loss: {cvar_95:.2%} | Allow trade: {allow_leverage}")
 
         pf = client.portfolio(
             assets=[

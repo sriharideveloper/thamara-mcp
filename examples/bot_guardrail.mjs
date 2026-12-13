@@ -27,9 +27,9 @@ async function main() {
   try {
     const fc = await client.forecast("BTCUSDT", btc, "spot1h");
     const h64 = fc.horizons.h64;
-    const pDd2 = h64.p_drawdown.ge_2pct;
-    const allowTrade = pDd2 < 0.20 && h64.cvar_95 > -0.05;
-    console.log(`[Forecast] h64 p_dd>=2%: ${(pDd2 * 100).toFixed(1)}% | CVaR95: ${(h64.cvar_95 * 100).toFixed(2)}% | Allow trade: ${allowTrade}`);
+    const pDd2 = h64.p_drawdown["0.02"];
+    const allowTrade = pDd2 < 0.20 && h64.cvar_95 < 0.05;
+    console.log(`[Forecast] h64 p_dd>=2%: ${(pDd2 * 100).toFixed(1)}% | CVaR95 loss: ${(h64.cvar_95 * 100).toFixed(2)}% | Allow trade: ${allowTrade}`);
 
     const pf = await client.portfolio([
       { symbol: "BTCUSDT", kind: "spot1h", closes: btc },
