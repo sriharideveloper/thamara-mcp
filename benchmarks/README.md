@@ -1,10 +1,10 @@
 # Thamara Live Walk-Forward Verification Benchmarks (`Play #3`)
 
-- **Updated (UTC):** `2026-12-14T04:15:09+00:00`
+- **Updated (UTC):** `2026-12-14T04:25:45+00:00`
 - **Live Endpoint:** `https://thamara.onrender.com/v1/risk/forecast`
 - **Probes:** `21` causal walk-forward windows across `BTC/USD, ETH/USD, SOL/USD`
 - **Integrity:** SHA-256 `forecast_hash` `21/21` · Quantile monotonicity `21/21` · Drawdown threshold monotonicity `21/21`
-- **HTTP Wall-Clock Latency:** p50 `4909.2 ms` · p90 `5116.0 ms`
+- **HTTP Wall-Clock Latency:** p50 `5057.3 ms` · p90 `5468.2 ms`
 - **Pooled CRPS:** Thamara **0.004023** vs Causal EWMA **0.003951** (`-1.82%` improvement · pair win rate `61.9%`)
 
 ## Horizon Breakdown (Strictly Out-of-Sample Public Bars)
