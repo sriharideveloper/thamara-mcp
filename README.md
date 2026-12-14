@@ -72,6 +72,14 @@ See [`sdk/thamara.py`](./sdk/thamara.py) and [`sdk/thamara.mjs`](./sdk/thamara.m
 
 ---
 
+## Live External Verification Ledgers (Zero Weights / Zero Private Code)
+
+1. **[Ex-Ante Risk Oracle Ledger (`oracle/`)](./oracle/README.md):** Hourly GitHub Action commits hash-chained forecasts from `https://thamara.onrender.com/v1/risk/forecast` *before* future market bars exist, anchors immutable batches onto the Bitcoin blockchain via OpenTimestamps (`ots`), and scores matured `1h / 4h / 16h / 64h` outcomes vs causal EWMA (`λ=0.94`).
+2. **[Weekly Walk-Forward Verification (`benchmarks/`)](./benchmarks/README.md):** Reproducible live-API benchmark suite (`python scripts/verify_live_benchmarks.py`) auditing quantile/threshold monotonicity, SHA-256 `forecast_hash`, HTTP latency, CRPS, MACE, coverage, and Drawdown Brier on unseen public market bars.
+3. **[Read-Only Broker Receipts (`broker/`)](./broker/README.md):** Daily strictly `GET`-only Alpaca broker NAV, open weights, closed fill receipts, and OpenTimestamps snapshots (all account numbers/UUIDs stripped).
+
+---
+
 ## Scope & Legal Notice
 
 Thamara provides statistical tail-risk estimates and portfolio risk weights for informational and software integration purposes only. It is **not** investment, trading, brokerage, tax, or legal advice, and holds **zero custody** over user funds. Licensed MIT for the SDKs, skill definitions, and registry manifests in this repository.

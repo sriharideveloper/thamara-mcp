@@ -1,0 +1,118 @@
+{
+  "updated_utc": "2026-12-14T04:15:09+00:00",
+  "api_base_url": "https://thamara.onrender.com",
+  "assets": [
+    "BTC/USD",
+    "ETH/USD",
+    "SOL/USD"
+  ],
+  "total_probes": 21,
+  "integrity": {
+    "forecast_hash_verified": "21/21",
+    "quantile_monotone": "21/21",
+    "dd_threshold_monotone": "21/21",
+    "all_passed": true
+  },
+  "latency_ms": {
+    "p50": 4909.2,
+    "p90": 5116.0
+  },
+  "pooled": {
+    "n_horizon_evals": 84,
+    "thamara_crps": 0.0040232,
+    "ewma_crps": 0.0039513,
+    "crps_improvement_pct": -1.82,
+    "pair_win_rate": 0.619
+  },
+  "horizons": {
+    "h1": {
+      "n": 21,
+      "thamara_crps": 0.0021357,
+      "ewma_crps": 0.0022858,
+      "crps_improvement_pct": 6.57,
+      "thamara_mace": 0.08053,
+      "ewma_mace": 0.08847,
+      "thamara_cov90": 1.0,
+      "ewma_cov90": 1.0,
+      "dd2_base_rate": 0.0,
+      "thamara_dd2_brier": 0.00126,
+      "ewma_dd2_brier": 0.008889,
+      "thamara_dd2_skill": null,
+      "dd5_base_rate": 0.0,
+      "thamara_dd5_brier": 5e-06,
+      "ewma_dd5_brier": 3e-06
+    },
+    "h4": {
+      "n": 21,
+      "thamara_crps": 0.0064152,
+      "ewma_crps": 0.0062965,
+      "crps_improvement_pct": -1.88,
+      "thamara_mace": 0.10995,
+      "ewma_mace": 0.10995,
+      "thamara_cov90": 0.6667,
+      "ewma_cov90": 0.7143,
+      "dd2_base_rate": 0.5238,
+      "thamara_dd2_brier": 0.279894,
+      "ewma_dd2_brier": 0.252905,
+      "thamara_dd2_skill": -0.122121,
+      "dd5_base_rate": 0.0476,
+      "thamara_dd5_brier": 0.04603,
+      "ewma_dd5_brier": 0.049888
+    },
+    "h16": {
+      "n": 21,
+      "thamara_crps": 0.0027607,
+      "ewma_crps": 0.0026974,
+      "crps_improvement_pct": -2.35,
+      "thamara_mace": 0.03397,
+      "ewma_mace": 0.02497,
+      "thamara_cov90": 0.9048,
+      "ewma_cov90": 1.0,
+      "dd2_base_rate": 0.5714,
+      "thamara_dd2_brier": 0.1566,
+      "ewma_dd2_brier": 0.165225,
+      "thamara_dd2_skill": 0.360548,
+      "dd5_base_rate": 0.3333,
+      "thamara_dd5_brier": 0.185071,
+      "ewma_dd5_brier": 0.163997
+    },
+    "h64": {
+      "n": 21,
+      "thamara_crps": 0.0047811,
+      "ewma_crps": 0.0045254,
+      "crps_improvement_pct": -5.65,
+      "thamara_mace": 0.09259,
+      "ewma_mace": 0.07672,
+      "thamara_cov90": 0.8095,
+      "ewma_cov90": 0.8095,
+      "dd2_base_rate": 0.9048,
+      "thamara_dd2_brier": 0.068287,
+      "ewma_dd2_brier": 0.086715,
+      "thamara_dd2_skill": 0.207511,
+      "dd5_base_rate": 0.619,
+      "thamara_dd5_brier": 0.209304,
+      "ewma_dd5_brier": 0.194069
+    }
+  },
+  "by_asset": {
+    "BTC/USD": {
+      "n_probes": 7,
+      "h64_thamara_crps": 0.0068303,
+      "h64_ewma_crps": 0.0065639,
+      "h64_crps_improvement_pct": -4.06
+    },
+    "ETH/USD": {
+      "n_probes": 7,
+      "h64_thamara_crps": 0.0034944,
+      "h64_ewma_crps": 0.0032735,
+      "h64_crps_improvement_pct": -6.75
+    },
+    "SOL/USD": {
+      "n_probes": 7,
+      "h64_thamara_crps": 0.0040186,
+      "h64_ewma_crps": 0.0037389,
+      "h64_crps_improvement_pct": -7.48
+    }
+  },
+  "auth_mode": "env_key"
+}
