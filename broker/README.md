@@ -1,8 +1,56 @@
 # Thamara Live Read-Only Alpaca Broker Receipts (`Play #5`)
 
-Automated daily ledger via [`.github/workflows/alpaca-receipts.yml`](../.github/workflows/alpaca-receipts.yml) (`scripts/alpaca_receipts.py`).
+- **Updated (UTC):** `2026-12-14T04:24:09+00:00`
+- **Broker Feed:** `alpaca_paper` *(strict HTTP `GET`-only receipts; all PII & account numbers stripped)*
+- **NAV / Equity:** `$98,945.68` (`+0.19%` today) · **Cash Reserve:** `35.7%` (`$35,353.52`)
+- **Trailing 1M Broker History:** `+9875911.00%` return · Max DD `1.96%` · Sharpe `-3.302`
+- **Chain Integrity:** `VALID` (`verified 1 chained records`) · **OpenTimestamps:** `2026-12-14_receipt.json.ots` (`upgraded: 0`)
 
-- **Access Scope:** Strict HTTP `GET`-only (`/v2/account`, `/v2/positions`, `/v2/orders?status=closed`, `/v2/account/portfolio/history`). All account numbers, UUIDs, and personal identifiers are stripped before publishing.
-- **Verification:** Daily equity snapshots are SHA-256 hash-chained into `equity_ledger.jsonl`, deduplicated closed fills are recorded in `fills.jsonl`, and daily snapshots are anchored onto Bitcoin via OpenTimestamps (`broker/stamps/`).
+## Current Open Positions
 
-Status: waiting for `ALPACA_READ_KEY` + `ALPACA_READ_SECRET` (or `ALPACA_KEY` + `ALPACA_SECRET`) repository secrets in `sriharideveloper/thamara-mcp` and the first scheduled or manually dispatched run (`gh workflow run alpaca-receipts.yml -R sriharideveloper/thamara-mcp`).
+| Symbol | Qty | Weight | Market Value | Unrealized P&L |
+|---|---:|---:|---:|---:|
+| TLT | 59 | 4.9% | $4,825.02 | $+19.56 (+0.41%) |
+| UUP | 159 | 4.8% | $4,797.03 | $+79.74 (+1.69%) |
+| IEF | 51 | 4.7% | $4,677.21 | $-5.13 (-0.11%) |
+| XLF | 85 | 4.7% | $4,638.45 | $-203.85 (-4.21%) |
+| XLU | 109 | 4.6% | $4,574.84 | $-119.93 (-2.56%) |
+| DBC | 157 | 4.6% | $4,510.61 | $-131.00 (-2.82%) |
+| IWM | 17 | 4.5% | $4,498.03 | $-154.75 (-3.33%) |
+| XLE | 75 | 4.5% | $4,443.75 | $-259.51 (-5.52%) |
+| XLY | 32 | 3.8% | $3,711.68 | $-133.24 (-3.46%) |
+| DIA | 7 | 3.5% | $3,451.70 | $-94.31 (-2.66%) |
+| XLP | 37 | 3.4% | $3,318.53 | $-41.06 (-1.22%) |
+| XLI | 19 | 3.1% | $3,107.07 | $-40.78 (-1.29%) |
+| XLV | 17 | 3.1% | $3,069.01 | $-28.64 (-0.93%) |
+| SPY | 4 | 2.9% | $2,838.32 | $+75.84 (+2.75%) |
+| QQQ | 4 | 2.6% | $2,569.92 | $-26.79 (-1.03%) |
+| GLD | 7 | 2.4% | $2,373.35 | $+72.26 (+3.14%) |
+| XLK | 14 | 2.2% | $2,187.64 | $-62.60 (-2.78%) |
+
+## Recent Broker-Confirmed Fill Receipts
+
+| Filled At (UTC) | Symbol | Side | Qty | Avg Fill Price | Notional | Alpaca Order ID |
+|---|---|---|---:|---:|---:|---|
+| `2026-12-10T20:40:19.930929Z` | XLF | buy | 3 | $54.8500 | $164.55 | `ffd7b47c-585e-` |
+| `2026-12-10T20:40:18.23304Z` | DBC | buy | 2 | $29.3700 | $58.74 | `ee40c1c3-66f7-` |
+| `2026-12-10T20:40:17.284797Z` | XLU | buy | 1 | $42.9900 | $42.99 | `f5283535-8c5f-` |
+| `2026-12-10T20:40:17.205122Z` | XLY | buy | 1 | $114.5200 | $114.52 | `6014a539-0804-` |
+| `2026-12-10T20:40:17.114387Z` | XLI | buy | 1 | $163.1900 | $163.19 | `2eb4dd84-1308-` |
+| `2026-12-10T20:40:16.933177Z` | DIA | buy | 1 | $493.3500 | $493.35 | `d1a2aea0-e562-` |
+| `2026-12-10T20:40:16.847262Z` | XLP | buy | 1 | $89.9900 | $89.99 | `1a83e1de-4f9c-` |
+| `2026-12-10T20:40:16.597716Z` | IWM | buy | 1 | $265.0700 | $265.07 | `e9596af7-cdc2-` |
+| `2026-12-09T20:40:18.271633Z` | DBC | buy | 4 | $29.5900 | $118.36 | `fc8597a5-dcfd-` |
+| `2026-12-09T20:40:18.057611Z` | XLF | buy | 3 | $55.9600 | $167.88 | `b7277fd9-04c1-` |
+| `2026-12-09T20:40:17.733638Z` | XLP | buy | 1 | $91.1100 | $91.11 | `110c872c-d974-` |
+| `2026-12-09T20:40:17.489568Z` | XLV | buy | 1 | $183.3500 | $183.35 | `7fc6c4bc-1831-` |
+| `2026-12-09T20:40:17.466254Z` | XLK | buy | 1 | $158.2700 | $158.27 | `4e04b1e7-ce79-` |
+| `2026-12-08T20:40:18.337701Z` | XLF | buy | 2 | $56.3700 | $112.74 | `8ad39094-5b1c-` |
+| `2026-12-08T20:40:17.786793Z` | DBC | buy | 1 | $29.5400 | $29.54 | `23fb0341-03ee-` |
+
+## Independent Verification
+
+```bash
+python scripts/alpaca_receipts.py --verify-only
+ots verify broker/stamps/<YYYY-MM-DD>_receipt.json.ots
+```
