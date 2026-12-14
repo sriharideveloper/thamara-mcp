@@ -3,7 +3,7 @@
 - **Updated (UTC):** `2026-12-14T04:24:09+00:00`
 - **Broker Feed:** `alpaca_paper` *(strict HTTP `GET`-only receipts; all PII & account numbers stripped)*
 - **NAV / Equity:** `$98,945.68` (`+0.19%` today) · **Cash Reserve:** `35.7%` (`$35,353.52`)
-- **Trailing 1M Broker History:** `+9875911.00%` return · Max DD `1.96%` · Sharpe `-3.302`
+- **Trailing 1M Broker History:** `-1.24%` return · Max DD `1.96%` · Sharpe `-3.302`
 - **Chain Integrity:** `VALID` (`verified 1 chained records`) · **OpenTimestamps:** `2026-12-14_receipt.json.ots` (`upgraded: 0`)
 
 ## Current Open Positions

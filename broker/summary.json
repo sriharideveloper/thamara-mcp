@@ -208,26 +208,14 @@
   "added_fills": 57,
   "n_equity_snapshots": 1,
   "history": {
-    "n_days": 22,
-    "start_equity": 1.0,
+    "n_days": 19,
+    "start_equity": 100000.0,
     "end_equity": 98760.11,
-    "cum_return_pct": 9875911.0,
+    "cum_return_pct": -1.24,
     "max_drawdown_pct": 1.959,
     "ann_vol_pct": 5.25,
     "sharpe_1m": -3.302,
     "series": [
-      {
-        "date": "2026-11-12",
-        "equity": 0.0
-      },
-      {
-        "date": "2026-11-13",
-        "equity": 0.0
-      },
-      {
-        "date": "2026-11-14",
-        "equity": 0.0
-      },
       {
         "date": "2026-11-17",
         "equity": 100000.0

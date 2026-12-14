@@ -138,10 +138,16 @@ def _sanitize_fills(raw_orders: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
 
 def _history_stats(history: Dict[str, Any]) -> Dict[str, Any]:
     ts_list = history.get("timestamp") or []
-    eq_list = [float(x) for x in (history.get("equity") or []) if x is not None]
+    raw_eq = history.get("equity") or []
+    pts = [
+        (int(ts), float(e))
+        for ts, e in zip(ts_list, raw_eq)
+        if e is not None and float(e) > 10.0
+    ]
+    eq_list = [e for _, e in pts]
     if len(eq_list) < 2:
-        return {"n_days": len(eq_list), "cum_return_pct": 0.0, "max_drawdown_pct": 0.0, "sharpe_1m": None}
-    base = eq_list[0] or 1.0
+        return {"n_days": len(eq_list), "cum_return_pct": 0.0, "max_drawdown_pct": 0.0, "sharpe_1m": None, "series": []}
+    base = eq_list[0]
     cum_ret = ((eq_list[-1] / base) - 1.0) * 100.0
     rets = [eq_list[i] / eq_list[i - 1] - 1.0 for i in range(1, len(eq_list)) if eq_list[i - 1] > 0]
     peak, mdd = eq_list[0], 0.0
@@ -157,11 +163,10 @@ def _history_stats(history: Dict[str, Any]) -> Dict[str, Any]:
     ann_vol = round(statistics.stdev(rets) * math.sqrt(252.0) * 100.0, 2) if len(rets) >= 2 else None
     series = [
         {
-            "date": dt.datetime.fromtimestamp(int(ts), tz=dt.timezone.utc).strftime("%Y-%m-%d"),
-            "equity": round(float(e), 2),
+            "date": dt.datetime.fromtimestamp(ts, tz=dt.timezone.utc).strftime("%Y-%m-%d"),
+            "equity": round(e, 2),
         }
-        for ts, e in zip(ts_list, history.get("equity") or [])
-        if e is not None
+        for ts, e in pts
     ]
     return {
         "n_days": len(eq_list),

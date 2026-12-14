@@ -218,8 +218,8 @@ def test_play5_alpaca_receipts_pii_redaction_dedup_and_chain(tmp_path):
         },
     ]), encoding="utf-8")
     (fx / "history.json").write_text(json.dumps({
-        "timestamp": [1796500000 + i * 86400 for i in range(6)],
-        "equity": [100000.0, 100250.0, 100100.0, 100600.0, 100800.0, 101250.40],
+        "timestamp": [1796327200 + i * 86400 for i in range(8)],
+        "equity": [0.0, 0.0, 100000.0, 100250.0, 100100.0, 100600.0, 100800.0, 101250.40],
     }), encoding="utf-8")
 
     broker_dir = tmp_path / "broker"
