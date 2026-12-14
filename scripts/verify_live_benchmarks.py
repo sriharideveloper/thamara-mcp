@@ -284,12 +284,16 @@ def run_benchmark(
     os.makedirs(out_dir, exist_ok=True)
     bars = json.load(open(offline_path, encoding="utf-8")) if offline_path else fetch_alpaca_crypto_bars(assets, days=30)
     if client is None:
-        client, auth_mode = build_client(base_url=base_url)
+        client, auth_mode = build_client(base_url=base_url, min_credits=9)
     else:
         auth_mode = "injected"
 
     if max_probes is None:
-        max_probes = 60 if auth_mode == "env_key" else 21
+        if auth_mode.startswith("env_key:"):
+            rem = int(auth_mode.split(":", 1)[1])
+            max_probes = max(3, min(60, rem - 4))
+        else:
+            max_probes = 21
 
     res = evaluate_walkforward(bars, client, assets=assets, max_probes=max_probes)
     res["auth_mode"] = auth_mode

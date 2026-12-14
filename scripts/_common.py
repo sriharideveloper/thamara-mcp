@@ -47,17 +47,29 @@ def sha256_file(path: str) -> str:
     return h.hexdigest()
 
 
-def build_client(base_url: str = "https://thamara.onrender.com", require_key: bool = False) -> Tuple[ThamaraClient, str]:
-    """Return an authenticated ThamaraClient using THAMARA_API_KEY or an instant trial mint."""
+def build_client(
+    base_url: str = "https://thamara.onrender.com",
+    require_key: bool = False,
+    min_credits: int = 2,
+) -> Tuple[ThamaraClient, str]:
+    """Return an authenticated ThamaraClient using THAMARA_API_KEY (when funded) or an instant trial mint."""
     base = (os.environ.get("THAMARA_URL") or base_url).rstrip("/")
     api_key = (os.environ.get("THAMARA_API_KEY") or "").strip()
-    client = ThamaraClient(api_key=api_key or None, base_url=base, timeout=45.0)
     if api_key:
-        return client, "env_key"
+        client = ThamaraClient(api_key=api_key, base_url=base, timeout=45.0)
+        try:
+            rem = int(client.usage().get("credits_remaining", 0))
+        except Exception:
+            if require_key:
+                raise
+            rem = 0
+        if rem >= min_credits or require_key:
+            return client, f"env_key:{rem}"
     if require_key:
         raise RuntimeError("THAMARA_API_KEY environment variable is required.")
-    trial = client.mint_trial()
-    return client, f"trial:{trial['api_key'][:12]}"
+    trial_client = ThamaraClient(api_key=None, base_url=base, timeout=45.0)
+    trial = trial_client.mint_trial()
+    return trial_client, f"trial:{trial['api_key'][:12]}"
 
 
 def fetch_alpaca_crypto_bars(

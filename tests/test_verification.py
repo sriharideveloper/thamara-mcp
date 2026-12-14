@@ -247,3 +247,24 @@ def test_public_repo_contains_zero_weights_or_private_imports():
         dirs[:] = [d for d in dirs if d not in (".git", "__pycache__", ".pytest_cache")]
         for fn in files:
             assert not fn.lower().endswith(forbidden_ext), f"Forbidden weight artifact in public repo: {fn}"
+
+
+def test_build_client_handles_low_credit_env_key(monkeypatch):
+    import _common
+
+    class _StubClient:
+        def __init__(self, api_key=None, base_url="", timeout=45.0):
+            self.api_key = api_key
+            self.base_url = base_url
+
+        def usage(self):
+            return {"credits_remaining": 1}
+
+        def mint_trial(self):
+            self.api_key = "thm_trial_fresh123"
+            return {"api_key": self.api_key, "credits_remaining": 25}
+
+    monkeypatch.setenv("THAMARA_API_KEY", "thm_low_credit")
+    monkeypatch.setattr(_common, "ThamaraClient", _StubClient)
+    cli, mode = _common.build_client(min_credits=9)
+    assert mode == "trial:thm_trial_fr" and cli.api_key == "thm_trial_fresh123"
