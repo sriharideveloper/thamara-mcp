@@ -1,9 +1,9 @@
 # Thamara Live Ex-Ante Risk Oracle Ledger (`Play #1`)
 
-- **Updated (UTC):** `2026-12-14T04:15:45+00:00`
+- **Updated (UTC):** `2026-12-14T04:24:06+00:00`
 - **API Source:** `https://thamara.onrender.com` *(zero local weights or private training code)*
 - **Total Hash-Chained Forecasts:** `2` · **SHA-256 Chain Integrity:** `VALID` (`verified 2 chained records`)
-- **OpenTimestamps Proof:** `latest batch stamped` (`upgraded: 0` pending proofs)
+- **OpenTimestamps Proof:** `2026-12-14T041150Z_batch.json.ots` (`upgraded: 0` pending proofs)
 
 Every hourly forecast is committed and SHA-256 chained here—and stamped onto the Bitcoin blockchain via OpenTimestamps—**before** the 1h, 4h, 16h, and 64h outcome bars exist.
 

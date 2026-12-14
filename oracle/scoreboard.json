@@ -14,19 +14,17 @@
       "n": 0
     }
   },
-  "updated_utc": "2026-12-14T04:15:45+00:00",
+  "updated_utc": "2026-12-14T04:24:06+00:00",
   "api_base_url": "https://thamara.onrender.com",
-  "auth_mode": "env_key",
+  "auth_mode": "trial:thm_trial_K4",
   "chain_ok": true,
   "chain_detail": "verified 2 chained records",
   "ots": {
     "enabled": true,
     "target": "2026-12-14T041150Z_batch.json",
-    "stamped": false,
-    "proof_file": null,
+    "stamped": true,
+    "proof_file": "2026-12-14T041150Z_batch.json.ots",
     "upgraded": 0,
-    "errors": [
-      "Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\ctypes\\__init__.py\", line 379, in _load_library\n    return _LoadLibrary(self._name, winmode)\nTypeError: LoadLibrary() argument 1 must be str, not None"
-    ]
+    "errors": []
   }
 }
