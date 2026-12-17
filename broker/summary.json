@@ -1,17 +1,17 @@
 {
-  "updated_utc": "2026-12-16T13:42:48+00:00",
+  "updated_utc": "2026-12-17T08:47:59+00:00",
   "broker_environment": "alpaca_paper",
   "account": {
     "status": "ACTIVE",
     "currency": "USD",
-    "equity": 97943.23,
-    "last_equity": 97879.64,
-    "daily_return_pct": 0.065,
+    "equity": 98173.42,
+    "last_equity": 98117.89,
+    "daily_return_pct": 0.0566,
     "cash": 35349.13,
-    "cash_weight_pct": 36.09,
-    "long_market_value": 62594.1,
+    "cash_weight_pct": 36.01,
+    "long_market_value": 62824.29,
     "short_market_value": 0.0,
-    "buying_power": 128683.12,
+    "buying_power": 128721.78,
     "trading_blocked": false,
     "account_blocked": false
   },
@@ -20,201 +20,201 @@
       "symbol": "UUP",
       "side": "long",
       "qty": 159.0,
-      "market_value": 4836.78,
-      "weight_pct": 4.94,
+      "market_value": 4739.79,
+      "weight_pct": 4.83,
       "avg_entry_price": 29.6685,
-      "current_price": 30.42,
-      "unrealized_pl": 119.49,
-      "unrealized_plpc": 2.533
+      "current_price": 29.81,
+      "unrealized_pl": 22.5,
+      "unrealized_plpc": 0.477
     },
     {
       "symbol": "TLT",
       "side": "long",
       "qty": 58.0,
-      "market_value": 4743.82,
-      "weight_pct": 4.84,
+      "market_value": 4704.96,
+      "weight_pct": 4.79,
       "avg_entry_price": 81.4441,
-      "current_price": 81.79,
-      "unrealized_pl": 20.06,
-      "unrealized_plpc": 0.425
+      "current_price": 81.12,
+      "unrealized_pl": -18.8,
+      "unrealized_plpc": -0.398
     },
     {
       "symbol": "IEF",
       "side": "long",
       "qty": 51.0,
-      "market_value": 4688.43,
-      "weight_pct": 4.79,
+      "market_value": 4669.56,
+      "weight_pct": 4.76,
       "avg_entry_price": 91.8106,
-      "current_price": 91.93,
-      "unrealized_pl": 6.09,
-      "unrealized_plpc": 0.13
+      "current_price": 91.56,
+      "unrealized_pl": -12.78,
+      "unrealized_plpc": -0.273
     },
     {
       "symbol": "DBC",
       "side": "long",
       "qty": 163.0,
-      "market_value": 4629.2,
-      "weight_pct": 4.73,
+      "market_value": 4663.43,
+      "weight_pct": 4.75,
       "avg_entry_price": 29.5219,
-      "current_price": 28.4,
-      "unrealized_pl": -182.87,
-      "unrealized_plpc": -3.8
+      "current_price": 28.61,
+      "unrealized_pl": -148.64,
+      "unrealized_plpc": -3.089
     },
     {
       "symbol": "XLF",
       "side": "long",
       "qty": 85.0,
-      "market_value": 4489.7,
-      "weight_pct": 4.58,
+      "market_value": 4524.55,
+      "weight_pct": 4.61,
       "avg_entry_price": 56.9682,
-      "current_price": 52.82,
-      "unrealized_pl": -352.6,
-      "unrealized_plpc": -7.282
+      "current_price": 53.23,
+      "unrealized_pl": -317.75,
+      "unrealized_plpc": -6.562
     },
     {
       "symbol": "XLU",
       "side": "long",
       "qty": 107.0,
-      "market_value": 4477.95,
+      "market_value": 4489.72,
       "weight_pct": 4.57,
       "avg_entry_price": 43.0778,
-      "current_price": 41.85,
-      "unrealized_pl": -131.38,
-      "unrealized_plpc": -2.85
+      "current_price": 41.96,
+      "unrealized_pl": -119.61,
+      "unrealized_plpc": -2.595
     },
     {
       "symbol": "IWM",
       "side": "long",
       "qty": 17.0,
-      "market_value": 4372.57,
-      "weight_pct": 4.46,
+      "market_value": 4416.6,
+      "weight_pct": 4.5,
       "avg_entry_price": 273.6929,
-      "current_price": 257.21,
-      "unrealized_pl": -280.21,
-      "unrealized_plpc": -6.022
+      "current_price": 259.8,
+      "unrealized_pl": -236.18,
+      "unrealized_plpc": -5.076
     },
     {
       "symbol": "XLE",
       "side": "long",
       "qty": 75.0,
-      "market_value": 4307.25,
-      "weight_pct": 4.4,
+      "market_value": 4312.5,
+      "weight_pct": 4.39,
       "avg_entry_price": 62.7101,
-      "current_price": 57.43,
-      "unrealized_pl": -396.01,
-      "unrealized_plpc": -8.42
+      "current_price": 57.5,
+      "unrealized_pl": -390.76,
+      "unrealized_plpc": -8.308
     },
     {
       "symbol": "XLY",
       "side": "long",
       "qty": 32.0,
-      "market_value": 3666.88,
-      "weight_pct": 3.74,
+      "market_value": 3642.24,
+      "weight_pct": 3.71,
       "avg_entry_price": 120.1538,
-      "current_price": 114.59,
-      "unrealized_pl": -178.04,
-      "unrealized_plpc": -4.631
+      "current_price": 113.82,
+      "unrealized_pl": -202.68,
+      "unrealized_plpc": -5.271
     },
     {
       "symbol": "DIA",
       "side": "long",
       "qty": 7.0,
-      "market_value": 3340.33,
-      "weight_pct": 3.41,
+      "market_value": 3373.65,
+      "weight_pct": 3.44,
       "avg_entry_price": 506.5729,
-      "current_price": 477.19,
-      "unrealized_pl": -205.68,
-      "unrealized_plpc": -5.8
+      "current_price": 481.95,
+      "unrealized_pl": -172.36,
+      "unrealized_plpc": -4.861
     },
     {
       "symbol": "XLP",
       "side": "long",
       "qty": 37.0,
-      "market_value": 3233.8,
-      "weight_pct": 3.3,
+      "market_value": 3228.62,
+      "weight_pct": 3.29,
       "avg_entry_price": 90.7997,
-      "current_price": 87.4,
-      "unrealized_pl": -125.79,
-      "unrealized_plpc": -3.744
+      "current_price": 87.26,
+      "unrealized_pl": -130.97,
+      "unrealized_plpc": -3.898
     },
     {
       "symbol": "XLI",
       "side": "long",
       "qty": 19.0,
-      "market_value": 3040.19,
-      "weight_pct": 3.1,
+      "market_value": 3070.02,
+      "weight_pct": 3.13,
       "avg_entry_price": 165.6763,
-      "current_price": 160.01,
-      "unrealized_pl": -107.66,
-      "unrealized_plpc": -3.42
+      "current_price": 161.58,
+      "unrealized_pl": -77.83,
+      "unrealized_plpc": -2.472
     },
     {
       "symbol": "XLV",
       "side": "long",
       "qty": 17.0,
-      "market_value": 2966.5,
-      "weight_pct": 3.03,
+      "market_value": 2992.34,
+      "weight_pct": 3.05,
       "avg_entry_price": 182.2147,
-      "current_price": 174.5,
-      "unrealized_pl": -131.15,
-      "unrealized_plpc": -4.234
+      "current_price": 176.02,
+      "unrealized_pl": -105.31,
+      "unrealized_plpc": -3.4
     },
     {
       "symbol": "SPY",
       "side": "long",
       "qty": 4.0,
-      "market_value": 2768.28,
-      "weight_pct": 2.83,
+      "market_value": 2811.04,
+      "weight_pct": 2.86,
       "avg_entry_price": 690.62,
-      "current_price": 692.07,
-      "unrealized_pl": 5.8,
-      "unrealized_plpc": 0.21
+      "current_price": 702.7593,
+      "unrealized_pl": 48.56,
+      "unrealized_plpc": 1.758
     },
     {
       "symbol": "QQQ",
       "side": "long",
       "qty": 4.0,
-      "market_value": 2536.99,
-      "weight_pct": 2.59,
+      "market_value": 2593.76,
+      "weight_pct": 2.64,
       "avg_entry_price": 649.1775,
-      "current_price": 634.2464,
-      "unrealized_pl": -59.72,
-      "unrealized_plpc": -2.3
+      "current_price": 648.44,
+      "unrealized_pl": -2.95,
+      "unrealized_plpc": -0.114
     },
     {
       "symbol": "GLD",
       "side": "long",
       "qty": 7.0,
-      "market_value": 2328.62,
-      "weight_pct": 2.38,
+      "market_value": 2357.81,
+      "weight_pct": 2.4,
       "avg_entry_price": 328.7271,
-      "current_price": 332.66,
-      "unrealized_pl": 27.53,
-      "unrealized_plpc": 1.196
+      "current_price": 336.83,
+      "unrealized_pl": 56.72,
+      "unrealized_plpc": 2.465
     },
     {
       "symbol": "XLK",
       "side": "long",
       "qty": 14.0,
-      "market_value": 2166.78,
-      "weight_pct": 2.21,
+      "market_value": 2233.7,
+      "weight_pct": 2.28,
       "avg_entry_price": 160.7314,
-      "current_price": 154.77,
-      "unrealized_pl": -83.46,
-      "unrealized_plpc": -3.709
+      "current_price": 159.55,
+      "unrealized_pl": -16.54,
+      "unrealized_plpc": -0.735
     }
   ],
   "n_total_fills": 58,
   "added_fills": 0,
-  "n_equity_snapshots": 3,
+  "n_equity_snapshots": 4,
   "history": {
-    "n_days": 21,
+    "n_days": 22,
     "start_equity": 100000.0,
-    "end_equity": 97879.64,
-    "cum_return_pct": -2.12,
+    "end_equity": 98117.89,
+    "cum_return_pct": -1.882,
     "max_drawdown_pct": 2.833,
-    "ann_vol_pct": 5.35,
-    "sharpe_1m": -5.016,
+    "ann_vol_pct": 5.36,
+    "sharpe_1m": -4.228,
     "series": [
       {
         "date": "2026-11-17",
@@ -299,17 +299,21 @@
       {
         "date": "2026-12-16",
         "equity": 97879.64
+      },
+      {
+        "date": "2026-12-17",
+        "equity": 98117.89
       }
     ]
   },
   "chain_ok": true,
-  "chain_detail": "verified 3 chained records",
+  "chain_detail": "verified 4 chained records",
   "ots": {
     "enabled": true,
-    "target": "2026-12-16_receipt.json",
+    "target": "2026-12-17_receipt.json",
     "stamped": true,
-    "proof_file": "2026-12-16_receipt.json.ots",
-    "upgraded": 2,
+    "proof_file": "2026-12-17_receipt.json.ots",
+    "upgraded": 3,
     "errors": []
   }
 }
