@@ -1,21 +1,21 @@
 # Thamara Live Ex-Ante Risk Oracle Ledger (`Play #1`)
 
-- **Updated (UTC):** `2026-12-18T18:09:10+00:00`
+- **Updated (UTC):** `2026-12-18T22:00:08+00:00`
 - **API Source:** `https://thamara.onrender.com` *(zero local weights or private training code)*
-- **Total Hash-Chained Forecasts:** `22` · **SHA-256 Chain Integrity:** `VALID` (`verified 22 chained records`)
-- **OpenTimestamps Proof:** `2026-12-18T180903Z_batch.json.ots` (`upgraded: 10` pending proofs)
+- **Total Hash-Chained Forecasts:** `24` · **SHA-256 Chain Integrity:** `VALID` (`verified 24 chained records`)
+- **OpenTimestamps Proof:** `2026-12-18T220000Z_batch.json.ots` (`upgraded: 11` pending proofs)
 
 Every hourly forecast is committed and SHA-256 chained here—and stamped onto the Bitcoin blockchain via OpenTimestamps—**before** the 1h, 4h, 16h, and 64h outcome bars exist.
 
 ## 1-Hour Horizon (`h1`)
-Matured forecasts: **20**
+Matured forecasts: **22**
 
 | Metric | Thamara Live API | Causal EWMA (`λ=0.94`) | Better |
 |---|---:|---:|---|
-| CRPS / pinball loss (lower is better) | **0.005978** | 0.006242 | Thamara (+4.23%) |
-| Calibration error MACE (lower is better) | **0.12778** | 0.11667 | EWMA |
-| 90% interval coverage (ideal `90.0%`) | 60.0% | 65.0% | — |
-| ≥2% Drawdown Brier (base rate 15.0%) | **0.148501** | 0.148595 | Thamara |
+| CRPS / pinball loss (lower is better) | **0.005601** | 0.005857 | Thamara (+4.37%) |
+| Calibration error MACE (lower is better) | **0.11010** | 0.10000 | EWMA |
+| 90% interval coverage (ideal `90.0%`) | 63.6% | 68.2% | — |
+| ≥2% Drawdown Brier (base rate 13.6%) | **0.135056** | 0.135247 | Thamara |
 | ≥5% Drawdown Brier (base rate 0.0%) | **0.000000** | 0.000000 | Thamara |
 
 ## 4-Hour Horizon (`h4`)
@@ -55,12 +55,12 @@ Matured forecasts: **6**
 
 | Symbol | As-Of Hour (UTC) | Close | `h64 P(DD≥2%)` | Server `forecast_hash` | Ledger `chain_hash` |
 |---|---|---:|---:|---|---|
-| BTC/USD | `2026-12-17T22:00` | $45,670.75 | 94.8% | `8ad4c3f57c56bf` | `c750b9caa3996b` |
-| ETH/USD | `2026-12-17T22:00` | $1,472.00 | 97.0% | `74ea67c85b555f` | `e0a7bb8d1bee07` |
 | BTC/USD | `2026-12-18T11:00` | $44,475.42 | 95.5% | `c51b916afc781e` | `aecccc16f73355` |
 | ETH/USD | `2026-12-18T11:00` | $1,438.65 | 96.5% | `f51b8d694ca528` | `b9520596965a3b` |
 | BTC/USD | `2026-12-18T17:00` | $45,618.69 | 94.3% | `4ed754f19f267d` | `87fd24919d29c4` |
 | ETH/USD | `2026-12-18T17:00` | $1,494.39 | 98.7% | `baedf4cb8ff7cc` | `7982eff34f050c` |
+| BTC/USD | `2026-12-18T20:00` | $45,637.16 | 95.1% | `41e7bbfb288a2c` | `73f1d9753783f9` |
+| ETH/USD | `2026-12-18T20:00` | $1,497.29 | 98.4% | `407d9ef6fba037` | `ece101b278cca4` |
 
 ## Independent Cryptographic Verification
 
