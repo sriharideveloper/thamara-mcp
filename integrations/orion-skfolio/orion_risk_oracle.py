@@ -10,6 +10,7 @@ Designed for institutional onchain vaults that need:
 """
 from __future__ import annotations
 
+import argparse
 import datetime as dt
 import hashlib
 import hmac
@@ -62,6 +63,15 @@ def _save_cached_key(key: str) -> None:
             os.chmod(p, 0o600)
         except OSError:
             pass
+    except OSError:
+        pass
+
+
+def _clear_cached_key() -> None:
+    p = _trial_cache_path()
+    try:
+        if os.path.exists(p):
+            os.remove(p)
     except OSError:
         pass
 
@@ -298,8 +308,11 @@ class ThamaraVaultRiskAdapter:
         self.retries = retries
         self.retry_backoff_s = retry_backoff_s
         self._injected_client = client
+        explicit_key = api_key or os.environ.get("THAMARA_API_KEY")
+        cached_key = None if explicit_key else _load_cached_key()
+        self._using_cached_key = bool(client is None and not explicit_key and cached_key)
         self.client = client or ThamaraClient(
-            api_key=api_key or os.environ.get("THAMARA_API_KEY") or _load_cached_key(),
+            api_key=explicit_key or cached_key,
             base_url=base_url,
             timeout=60.0,
         )
@@ -345,12 +358,14 @@ class ThamaraVaultRiskAdapter:
             return
         if not getattr(self.client, "api_key", None) and hasattr(self.client, "mint_trial"):
             trial = self.client.mint_trial()
+            self._using_cached_key = True
             _save_cached_key(trial["api_key"])
 
     def _call_portfolio_with_retry(self, assets: Sequence[Mapping[str, Any]]) -> Dict[str, Any]:
-        last_exc: Optional[Exception] = None
-        attempts = max(1, int(self.retries) + 1)
-        for attempt in range(attempts):
+        max_transient = max(1, int(self.retries) + 1)
+        transient_tries = 0
+        refreshed_cache = False
+        while True:
             try:
                 return self.client.portfolio(
                     assets=assets,
@@ -360,13 +375,24 @@ class ThamaraVaultRiskAdapter:
                     band=self.band,
                 )
             except Exception as exc:
-                last_exc = exc
                 msg = str(exc)
-                if attempt + 1 < attempts and any(tok in msg for tok in _TRANSIENT_MARKERS):
-                    time.sleep(self.retry_backoff_s * (2 ** attempt))
+                if (
+                    self._using_cached_key
+                    and not refreshed_cache
+                    and ("HTTP 401" in msg or "HTTP 402" in msg)
+                    and hasattr(self.client, "mint_trial")
+                ):
+                    refreshed_cache = True
+                    _clear_cached_key()
+                    self.client.api_key = None
+                    trial = self.client.mint_trial()
+                    _save_cached_key(trial["api_key"])
+                    continue
+                transient_tries += 1
+                if transient_tries < max_transient and any(tok in msg for tok in _TRANSIENT_MARKERS):
+                    time.sleep(self.retry_backoff_s * (2 ** (transient_tries - 1)))
                     continue
                 raise
-        raise last_exc  # pragma: no cover
 
     @staticmethod
     def _coerce_assets(
@@ -511,6 +537,14 @@ class ThamaraVaultRiskAdapter:
 
 
 def _demo_cli() -> None:
+    parser = argparse.ArgumentParser(description="Orion Finance x skfolio sandbox adapter demo for Thamara Risk Oracle")
+    parser.add_argument("--vault-id", default="orion-sandbox-demo-01")
+    parser.add_argument("--max-weight", type=float, default=0.35)
+    parser.add_argument("--band", type=float, default=0.02)
+    parser.add_argument("--hide-weights", action="store_true", help="Omit raw weights from public receipt (commit hash only)")
+    parser.add_argument("--salt", default=None, help="Optional HMAC salt for privacy-preserving price commitments")
+    args = parser.parse_args()
+
     n = 120
     panel = {
         "SPY": [500.0 * math.exp(0.0005 * i + 0.006 * math.sin(i * 0.25)) for i in range(n)],
@@ -518,8 +552,13 @@ def _demo_cli() -> None:
         "GLD": [220.0 * math.exp(0.0004 * i + 0.005 * math.sin(i * 0.17 + 1.0)) for i in range(n)],
         "BTC": [60000.0 * math.exp(-0.0004 * i + 0.025 * math.sin(i * 0.40)) for i in range(n)],
     }
-    adapter = ThamaraVaultRiskAdapter(kind="eq1d", max_weight=0.35, band=0.02)
-    adapter.fit(panel, vault_id="orion-sandbox-demo-01", include_weights_in_public_receipt=True)
+    adapter = ThamaraVaultRiskAdapter(kind="eq1d", max_weight=args.max_weight, band=args.band)
+    adapter.fit(
+        panel,
+        vault_id=args.vault_id,
+        include_weights_in_public_receipt=not args.hide_weights,
+        commitment_salt=args.salt,
+    )
     ok, msg = verify_attestation(adapter.last_attestation_)
     assert ok, msg
     print(json.dumps(adapter.last_attestation_, indent=2))

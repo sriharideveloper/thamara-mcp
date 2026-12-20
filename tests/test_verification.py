@@ -249,7 +249,7 @@ def test_public_repo_contains_zero_weights_or_private_imports():
             assert not fn.lower().endswith(forbidden_ext), f"Forbidden weight artifact in public repo: {fn}"
 
 
-def test_build_client_handles_low_credit_env_key(monkeypatch):
+def test_build_client_handles_low_credit_env_key(monkeypatch, tmp_path):
     import _common
 
     class _StubClient:
@@ -264,7 +264,9 @@ def test_build_client_handles_low_credit_env_key(monkeypatch):
             self.api_key = "thm_trial_fresh123"
             return {"api_key": self.api_key, "credits_remaining": 25}
 
+    monkeypatch.setenv("THAMARA_KEY_CACHE", str(tmp_path / "trial_key"))
     monkeypatch.setenv("THAMARA_API_KEY", "thm_low_credit")
     monkeypatch.setattr(_common, "ThamaraClient", _StubClient)
     cli, mode = _common.build_client(min_credits=9)
     assert mode == "trial:thm_trial_fr" and cli.api_key == "thm_trial_fresh123"
+    assert (tmp_path / "trial_key").read_text(encoding="utf-8").strip() == "thm_trial_fresh123"

@@ -250,3 +250,47 @@ def test_orion_walkforward_benchmark_runs_cleanly_with_min_cvar_lp():
     assert ok
     for st in res["results"].values():
         assert {"cum_return_pct", "max_drawdown_pct", "cvar_95_step_pct", "sharpe_ann", "sortino_ann", "avg_cash_pct"} <= set(st)
+
+
+def test_stale_cached_key_refreshes_once_but_explicit_key_never_overridden(monkeypatch, tmp_path):
+    import orion_risk_oracle
+
+    cache = tmp_path / "trial_key"
+    cache.write_text("thm_stale_cached_key", encoding="utf-8")
+    monkeypatch.setenv("THAMARA_KEY_CACHE", str(cache))
+    monkeypatch.delenv("THAMARA_API_KEY", raising=False)
+
+    real_verify_hash = orion_risk_oracle.ThamaraClient.verify_hash
+
+    class _AuthStubClient(_StubPortfolioClient):
+        verify_hash = staticmethod(real_verify_hash)
+
+        def __init__(self, api_key=None, base_url="", timeout=60.0):
+            super().__init__()
+            self.api_key = api_key
+            self.minted = 0
+
+        def mint_trial(self):
+            self.minted += 1
+            self.api_key = "thm_fresh_after_401"
+            return {"api_key": self.api_key, "credits_remaining": 25}
+
+        def portfolio(self, assets, dd_throttle=0.22, dd_strength=1.5, max_weight=0.35, band=0.0):
+            if self.api_key in ("thm_stale_cached_key", "thm_explicit_bad"):
+                raise RuntimeError("HTTP 401: Invalid API key")
+            return super().portfolio(assets, dd_throttle, dd_strength, max_weight, band)
+
+    monkeypatch.setattr(orion_risk_oracle, "ThamaraClient", _AuthStubClient)
+    prices = {"A": [100.0 + i for i in range(70)], "B": [50.0 + i for i in range(70)]}
+
+    # Cached stale key auto-clears and refreshes once even when retries=0
+    ad_cached = ThamaraVaultRiskAdapter(retries=0)
+    ad_cached.fit(prices)
+    assert ad_cached.client.minted == 1
+    assert cache.read_text(encoding="utf-8").strip() == "thm_fresh_after_401"
+
+    # Explicit api_key must raise HTTP 401 and NOT silently swap to a trial key
+    ad_explicit = ThamaraVaultRiskAdapter(api_key="thm_explicit_bad", retries=0)
+    with pytest.raises(RuntimeError, match="HTTP 401"):
+        ad_explicit.fit(prices)
+    assert ad_explicit.client.minted == 0
