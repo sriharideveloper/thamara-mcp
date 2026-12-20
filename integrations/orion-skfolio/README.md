@@ -2,9 +2,11 @@
 
 Drop-in, zero-dependency Python integration tailored for **Orion Finance's onchain smart-contract vault infrastructure** (privacy, permissions, and verifiable digital-twin track records) and **`skfolio` / `scikit-learn` workflows**.
 
-- **Zero private code / zero model weights:** Calls the live public API (`https://thamara.onrender.com/v1/risk/portfolio`).
-- **Privacy-preserving attestations:** Emits deterministic SHA-256 commitments (`input_commitment_sha256`, `weights_sha256`, `thamara_forecast_hash`, `attestation_sha256`) so vaults can prove risk-check integrity onchain **without exposing raw strategy prices or proprietary allocations**.
-- **Low cost for multi-asset vaults:** One `/v1/risk/portfolio` call covers 2–64 assets (`$0.005`/call after the free evaluation tier).
+- **Zero required dependencies:** Python 3.9+ stdlib only; accepts dicts, `pandas.DataFrame`, `numpy.ndarray`, or 2D lists with strict `NaN`/`inf`/non-positive/length validation.
+- **Privacy-preserving salted attestations:** Optional `commitment_salt` switches `input_commitment_sha256` to HMAC-SHA256 (defends against brute-force guessing of public series); set `include_weights_in_public_receipt=False` to publish only `weights_sha256`. Verify any receipt offline via `verify_attestation(receipt)`.
+- **Fail-closed vault safety:** Hard crash vetoes (`max_single_dd_prob`) strictly override `rebalance_band` hysteresis, `fail_closed_to_cash=True` forces 100% cash on tampered hashes or outages, and transient `502`/`503`/`504` responses retry with backoff.
+- **Trial key caching:** Automatically caches minted trial keys at `~/.thamara/trial_key` (`0600`) so consecutive runs of `orion_risk_oracle.py` and `benchmark_vs_skfolio.py` never hit daily IP `429` limits.
+- **Exact CVaR LP fallback:** `benchmark_vs_skfolio.py` runs `skfolio.optimization.MeanRisk(MINIMIZE_RISK, CVAR)` when installed, and automatically computes an exact Rockafellar-Uryasev Min-CVaR LP via `scipy.optimize.linprog` (`hist_min_cvar_lp`) when `skfolio` is absent.
 
 ---
 

@@ -47,12 +47,40 @@ def sha256_file(path: str) -> str:
     return h.hexdigest()
 
 
+def _trial_cache_path() -> str:
+    return os.environ.get("THAMARA_KEY_CACHE") or os.path.join(os.path.expanduser("~"), ".thamara", "trial_key")
+
+
+def _load_cached_trial_key() -> str:
+    p = _trial_cache_path()
+    try:
+        if os.path.exists(p):
+            return open(p, encoding="utf-8").read().strip()
+    except OSError:
+        pass
+    return ""
+
+
+def _save_cached_trial_key(key: str) -> None:
+    p = _trial_cache_path()
+    try:
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(key.strip())
+        try:
+            os.chmod(p, 0o600)
+        except OSError:
+            pass
+    except OSError:
+        pass
+
+
 def build_client(
     base_url: str = "https://thamara.onrender.com",
     require_key: bool = False,
     min_credits: int = 2,
 ) -> Tuple[ThamaraClient, str]:
-    """Return an authenticated ThamaraClient using THAMARA_API_KEY (when funded) or an instant trial mint."""
+    """Return an authenticated ThamaraClient using THAMARA_API_KEY, cached trial key, or a fresh trial mint."""
     base = (os.environ.get("THAMARA_URL") or base_url).rstrip("/")
     api_key = (os.environ.get("THAMARA_API_KEY") or "").strip()
     if api_key:
@@ -67,8 +95,20 @@ def build_client(
             return client, f"env_key:{rem}"
     if require_key:
         raise RuntimeError("THAMARA_API_KEY environment variable is required.")
+
+    cached = _load_cached_trial_key()
+    if cached:
+        c_cached = ThamaraClient(api_key=cached, base_url=base, timeout=45.0)
+        try:
+            rem = int(c_cached.usage().get("credits_remaining", 0))
+        except Exception:
+            rem = 0
+        if rem >= min_credits:
+            return c_cached, f"cached_trial:{cached[:12]}:{rem}"
+
     trial_client = ThamaraClient(api_key=None, base_url=base, timeout=45.0)
     trial = trial_client.mint_trial()
+    _save_cached_trial_key(trial["api_key"])
     return trial_client, f"trial:{trial['api_key'][:12]}"
 
 
