@@ -80,6 +80,8 @@ See [`sdk/thamara.py`](./sdk/thamara.py) and [`sdk/thamara.mjs`](./sdk/thamara.m
 
 ---
 
-## Scope & Legal Notice
+## Scope, Security & Legal Notice
 
-Thamara provides statistical tail-risk estimates and portfolio risk weights for informational and software integration purposes only. It is **not** investment, trading, brokerage, tax, or legal advice, and holds **zero custody** over user funds. Licensed MIT for the SDKs, skill definitions, and registry manifests in this repository.
+- **Security & disclosures:** See [`SECURITY.md`](./SECURITY.md) (private GitHub Security Advisories; non-custodial zero-PII architecture; CI blocks any private weight artifacts).
+- **Contributing & support:** See [`CONTRIBUTING.md`](./CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md), and [`SUPPORT.md`](./SUPPORT.md).
+- **Legal notice:** Thamara provides statistical tail-risk estimates and portfolio risk weights for informational and software integration purposes only. It is **not** investment, trading, brokerage, tax, or legal advice, and holds **zero custody** over user funds. Licensed MIT for the SDKs, skill definitions, and registry manifests in this repository.
