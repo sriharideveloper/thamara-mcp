@@ -1,5 +1,7 @@
 # Thamara Risk Oracle — MCP Server, Agent Skill & Zero-Dep SDKs
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-sriharideveloper-thamara-mcp-efff2096/badge.svg)](https://www.tensorblock.co/mcp/servers/github-sriharideveloper-thamara-mcp-efff2096)
+
 [![Glama Score](https://glama.ai/mcp/connectors/io.github.sriharideveloper/thamara-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.sriharideveloper/thamara-mcp)
 [![MCPTry](https://mcptry.com/badge/io.github.sriharideveloper/thamara-mcp)](https://mcptry.com/servers/io.github.sriharideveloper/thamara-mcp)
 [![CI](https://github.com/sriharideveloper/thamara-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/sriharideveloper/thamara-mcp/actions/workflows/ci.yml)
