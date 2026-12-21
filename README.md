@@ -73,15 +73,17 @@ Or copy directly from [`mcp.json`](./mcp.json), [`SKILL.md`](./SKILL.md), or [`s
 
 ## Available MCP Tools (9)
 
+> **Header-only auth (zero credentials in tool arguments):** Configure `x-api-key: ${THAMARA_API_KEY}` or `Authorization: Bearer ${THAMARA_API_KEY}` once in your MCP client config (`mcp.json` `headers`). MCP tools never accept `api_key` as a tool argument so secrets stay out of model context and chat logs.
+
 1. `mint_trial_key` — Issue an instant API key with `25` free trial calls (no credit card).
 2. `forecast_risk` — Return `p01..p99` quantiles, `cvar_95`, `p_drawdown`, regime, crowd mix, and deterministic `forecast_hash`.
 3. `optimize_portfolio` — Return drawdown-throttled Mean-CVaR cash and asset weights across 2–64 assets.
 4. `get_pricing_and_wallet` — Inspect live call pricing, subscription tiers, and verified 5-chain USDC payout address.
 5. `build_usdc_payment_tx` — Construct exact unsigned ERC-20 calldata + EIP-681 URI for autonomous bot settlement.
-6. `claim_usdc_payment` — Verify an on-chain USDC `tx_hash` and credit the key immediately.
-7. `check_usage` — View remaining credits and recent telemetry summary.
-8. `roll_api_key` — Rotate API keys without losing balances or subscriptions.
-9. `manage_subscription` — Check, pause, resume, renew, or cancel `thm_sub_` recurring plans.
+6. `claim_usdc_payment` — Verify an on-chain USDC `tx_hash` and credit the header key (or issue a new paid key if unset).
+7. `check_usage` — View remaining credits and recent telemetry summary for the configured header key.
+8. `roll_api_key` — Rotate the configured header key without losing balances or subscriptions.
+9. `manage_subscription` — Check, pause, resume, or cancel `thm_sub_` recurring plans for the configured header key.
 
 ---
 

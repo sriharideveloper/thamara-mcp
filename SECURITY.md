@@ -13,6 +13,7 @@ Thamara Risk Oracle treats API security, cryptographic verification integrity, a
 ## Scope & Security Guarantees
 
 - **Non-custodial settlement:** Thamara never holds user funds, private keys, or wallet seed phrases. Payments settle strictly via user-signed native ERC-20 USDC `transfer(address,uint256)` transactions.
+- **Zero credentials in tool arguments:** MCP and WebMCP tools reject `api_key` arguments at runtime and omit secrets from all input schemas. Authentication flows strictly via HTTP headers (`Authorization: Bearer <key>` or `x-api-key`) or browser client storage so API keys stay out of model context windows and chat logs.
 - **Zero-PII & ephemeral price inference:** Submitted price/volume arrays stay in transient server memory during inference and are never logged, persisted, or used for training.
 - **Zero weights / zero private source in this repository:** `thamara-mcp` intentionally contains only public manifests, zero-dependency SDKs, agent skills, and reproducible verification scripts. Automated CI fails if binary weight artifacts (`*.pt`, `*.pth`, `*.onnx`, `*.safetensors`, `*.ckpt`) are introduced.
 - **Read-only external broker receipts (`broker/`):** `scripts/alpaca_receipts.py` uses strict HTTP `GET`-only calls and strips account numbers, UUIDs, and personal identifiers before committing public snapshots.

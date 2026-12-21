@@ -5,7 +5,7 @@ description: Call Thamara Risk Oracle (https://thamara.onrender.com) via MCP or 
 
 # Thamara Risk Oracle Skill
 
-Connect Thamara (`thamara-v14-s30m`, ONNX float32) to autonomous agents, risk bots, or IDE coding sessions across **Claude Code**, **OpenAI Codex**, **Antigravity**, **Cursor**, and **Windsurf**.
+Connect Thamara (`thamara-v18-s30m`, ONNX float32) to autonomous agents, risk bots, or IDE coding sessions across **Claude Code**, **OpenAI Codex**, **Antigravity**, **Cursor**, and **Windsurf**.
 
 ## 1. Quick Connect
 
@@ -23,13 +23,14 @@ Connect Thamara (`thamara-v14-s30m`, ONNX float32) to autonomous agents, risk bo
 ## 2. Authentication & Non-Custodial USDC Billing
 
 1. **Free Trial (25 calls):** Call `mint_trial_key` (MCP) or `POST https://thamara.onrender.com/v1/billing/trial`. Save your `api_key` and `referral_code`.
-2. **Usage Check:** Call `check_usage` or `GET https://thamara.onrender.com/v1/usage` with header `x-api-key: <key>` (or `Authorization: Bearer <key>`).
-3. **Top Up with Native USDC (200 calls / 1 USDC, min `1.0` USDC, +15% bonus >=25 USDC):**
+2. **Header-Only MCP Auth (Zero Secrets in Prompts):** Set `Authorization: Bearer ${THAMARA_API_KEY}` or `x-api-key: ${THAMARA_API_KEY}` in your MCP client config (`mcp.json` `headers`). MCP tools **never** accept `api_key` as a tool argument so secrets stay out of model context and chat logs.
+3. **Usage Check:** Call `check_usage` (reads header key) or `GET https://thamara.onrender.com/v1/usage` with header `x-api-key: <key>` (or `Authorization: Bearer <key>`).
+4. **Top Up with Native USDC (200 calls / 1 USDC, min `1.0` USDC, +15% bonus >=25 USDC):**
    - Build unsigned calldata & EIP-681 URI: `build_usdc_payment_tx(chain="base", usdc=5)` or `GET https://thamara.onrender.com/v1/billing/payment-request?chain=base&usdc=5`.
    - Broadcast native ERC-20 `transfer(to, units)` to verified payout treasury **`0x493b693A4612A75Bd149069cd73a06dc354F5510`**.
-   - Claim credits immediately: `claim_usdc_payment(chain, tx_hash, api_key?, referral_code?)` or `POST https://thamara.onrender.com/v1/billing/claim`.
-4. **Cancellable Autopay Subscriptions (`thm_sub_` keys):** Inspect plans at `GET https://thamara.onrender.com/v1/billing/subscriptions/plans`; activate, check status, pause, resume, or cancel + revoke cap via `/v1/billing/subscriptions/*` or MCP `manage_subscription`.
-5. **Key Rotation & Revocation:** Roll compromised or rotating keys without losing credits/subscriptions via `POST https://thamara.onrender.com/v1/keys/roll` (or MCP `roll_api_key`).
+   - Claim credits immediately: `claim_usdc_payment(chain, tx_hash, referral_code?)` (tops up header key if configured, else issues a new paid key) or `POST https://thamara.onrender.com/v1/billing/claim`.
+5. **Cancellable Autopay Subscriptions (`thm_sub_` keys):** Inspect plans at `GET https://thamara.onrender.com/v1/billing/subscriptions/plans`; activate, check status, pause, resume, or cancel + revoke cap via `/v1/billing/subscriptions/*` or MCP `manage_subscription`.
+6. **Key Rotation & Revocation:** Roll compromised or rotating keys without losing credits/subscriptions via `POST https://thamara.onrender.com/v1/keys/roll` (or MCP `roll_api_key`).
 
 ## 3. Core Inference Tools & Scope
 
