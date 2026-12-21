@@ -1,5 +1,7 @@
 # Orion Finance × skfolio — Sandbox Pilot Integration Kit
 
+<img src="../../assets/thamara-architecture-flow.png" alt="Thamara autonomous agent and onchain vault architecture diagram showing SHA-256 verified outputs, fail-closed circuit breakers, and non-custodial USDC settlement" width="100%" />
+
 Drop-in, zero-dependency Python integration tailored for **Orion Finance's onchain smart-contract vault infrastructure** (privacy, permissions, and verifiable digital-twin track records) and **`skfolio` / `scikit-learn` workflows**.
 
 - **Zero required dependencies:** Python 3.9+ stdlib only; accepts dicts, `pandas.DataFrame`, `numpy.ndarray`, or 2D lists with strict `NaN`/`inf`/non-positive/length validation.

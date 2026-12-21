@@ -1,5 +1,7 @@
 # Independent Evaluator Submission Kit (API-Only, Zero Weights Exposed)
 
+<img src="../../assets/thamara-world-leaderboard.png" alt="13-Model Frozen World Benchmark leaderboard showing Thamara v18b R1 Brier 0.02128 (+5.30% skill) vs GBDTs, GARCH, Chronos-2, EWMA, and Drex LLMs" width="100%" />
+
 Thamara (`thamara-v18-s30m`) is a proprietary distributional risk model served over HTTPS/MCP at `https://thamara.onrender.com`. Because model weights are closed, **only evaluators that accept API-backed predictions** (zero weights uploaded) are targeted here.
 
 ## Included Wrappers
