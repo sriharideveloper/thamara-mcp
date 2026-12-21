@@ -1,66 +1,66 @@
 # Thamara Live Ex-Ante Risk Oracle Ledger (`Play #1`)
 
-- **Updated (UTC):** `2026-12-21T02:07:10+00:00`
+- **Updated (UTC):** `2026-12-21T08:56:10+00:00`
 - **API Source:** `https://thamara.onrender.com` *(zero local weights or private training code)*
-- **Total Hash-Chained Forecasts:** `44` · **SHA-256 Chain Integrity:** `VALID` (`verified 44 chained records`)
-- **OpenTimestamps Proof:** `2026-12-21T020700Z_batch.json.ots` (`upgraded: 21` pending proofs)
+- **Total Hash-Chained Forecasts:** `46` · **SHA-256 Chain Integrity:** `VALID` (`verified 46 chained records`)
+- **OpenTimestamps Proof:** `2026-12-21T085601Z_batch.json.ots` (`upgraded: 22` pending proofs)
 
 Every hourly forecast is committed and SHA-256 chained here—and stamped onto the Bitcoin blockchain via OpenTimestamps—**before** the 1h, 4h, 16h, and 64h outcome bars exist.
 
 ## 1-Hour Horizon (`h1`)
-Matured forecasts: **42**
+Matured forecasts: **44**
 
 | Metric | Thamara Live API | Causal EWMA (`λ=0.94`) | Better |
 |---|---:|---:|---|
-| CRPS / pinball loss (lower is better) | **0.004255** | 0.004403 | Thamara (+3.37%) |
-| Calibration error MACE (lower is better) | **0.05175** | 0.03852 | EWMA |
-| 90% interval coverage (ideal `90.0%`) | 73.8% | 76.2% | — |
-| ≥2% Drawdown Brier (base rate 7.1%) | **0.070805** | 0.070976 | Thamara |
+| CRPS / pinball loss (lower is better) | **0.004316** | 0.004435 | Thamara (+2.70%) |
+| Calibration error MACE (lower is better) | **0.06293** | 0.05030 | EWMA |
+| 90% interval coverage (ideal `90.0%`) | 70.5% | 75.0% | — |
+| ≥2% Drawdown Brier (base rate 6.8%) | **0.067588** | 0.067751 | Thamara |
 | ≥5% Drawdown Brier (base rate 0.0%) | **0.000001** | 0.000000 | EWMA |
 
 ## 4-Hour Horizon (`h4`)
-Matured forecasts: **42**
+Matured forecasts: **44**
 
 | Metric | Thamara Live API | Causal EWMA (`λ=0.94`) | Better |
 |---|---:|---:|---|
-| CRPS / pinball loss (lower is better) | **0.002992** | 0.002949 | EWMA (-1.47%) |
-| Calibration error MACE (lower is better) | **0.04233** | 0.04825 | Thamara |
-| 90% interval coverage (ideal `90.0%`) | 88.1% | 83.3% | — |
-| ≥2% Drawdown Brier (base rate 9.5%) | **0.099515** | 0.103153 | Thamara |
-| ≥5% Drawdown Brier (base rate 0.0%) | **0.000076** | 0.000022 | EWMA |
+| CRPS / pinball loss (lower is better) | **0.002918** | 0.002885 | EWMA (-1.14%) |
+| Calibration error MACE (lower is better) | **0.03788** | 0.03960 | Thamara |
+| 90% interval coverage (ideal `90.0%`) | 88.6% | 84.1% | — |
+| ≥2% Drawdown Brier (base rate 9.1%) | **0.095267** | 0.099538 | Thamara |
+| ≥5% Drawdown Brier (base rate 0.0%) | **0.000074** | 0.000021 | EWMA |
 
 ## 16-Hour Horizon (`h16`)
-Matured forecasts: **36**
+Matured forecasts: **38**
 
 | Metric | Thamara Live API | Causal EWMA (`λ=0.94`) | Better |
 |---|---:|---:|---|
-| CRPS / pinball loss (lower is better) | **0.002874** | 0.002812 | EWMA (-2.21%) |
-| Calibration error MACE (lower is better) | **0.05864** | 0.04938 | EWMA |
-| 90% interval coverage (ideal `90.0%`) | 86.1% | 86.1% | — |
-| ≥2% Drawdown Brier (base rate 27.8%) | **0.307698** | 0.257657 | EWMA |
-| ≥5% Drawdown Brier (base rate 5.6%) | **0.061258** | 0.063109 | Thamara |
+| CRPS / pinball loss (lower is better) | **0.002841** | 0.002782 | EWMA (-2.11%) |
+| Calibration error MACE (lower is better) | **0.06140** | 0.04971 | EWMA |
+| 90% interval coverage (ideal `90.0%`) | 86.8% | 86.8% | — |
+| ≥2% Drawdown Brier (base rate 31.6%) | **0.309120** | 0.275206 | EWMA |
+| ≥5% Drawdown Brier (base rate 5.3%) | **0.058155** | 0.059789 | Thamara |
 
 ## 64-Hour Horizon (`h64`)
-Matured forecasts: **18**
+Matured forecasts: **20**
 
 | Metric | Thamara Live API | Causal EWMA (`λ=0.94`) | Better |
 |---|---:|---:|---|
-| CRPS / pinball loss (lower is better) | **0.003504** | 0.003484 | EWMA (-0.58%) |
-| Calibration error MACE (lower is better) | **0.13333** | 0.10864 | EWMA |
-| 90% interval coverage (ideal `90.0%`) | 72.2% | 72.2% | — |
-| ≥2% Drawdown Brier (base rate 72.2%) | **0.260544** | 0.219521 | EWMA |
-| ≥5% Drawdown Brier (base rate 38.9%) | **0.325185** | 0.287501 | EWMA |
+| CRPS / pinball loss (lower is better) | **0.003328** | 0.003321 | EWMA (-0.22%) |
+| Calibration error MACE (lower is better) | **0.12778** | 0.10000 | EWMA |
+| 90% interval coverage (ideal `90.0%`) | 75.0% | 75.0% | — |
+| ≥2% Drawdown Brier (base rate 65.0%) | **0.326681** | 0.252972 | EWMA |
+| ≥5% Drawdown Brier (base rate 35.0%) | **0.323030** | 0.276214 | EWMA |
 
 ## Latest Committed Ex-Ante Records
 
 | Symbol | As-Of Hour (UTC) | Close | `h64 P(DD≥2%)` | Server `forecast_hash` | Ledger `chain_hash` |
 |---|---|---:|---:|---|---|
-| BTC/USD | `2026-12-20T17:00` | $46,679.90 | 90.3% | `ed9271ae0def18` | `7d8a4cf406979a` |
-| ETH/USD | `2026-12-20T17:00` | $1,547.04 | 94.5% | `58da3b559c4167` | `843c123a83cf83` |
 | BTC/USD | `2026-12-20T21:00` | $46,366.00 | 88.8% | `3563a3957680e8` | `d92a5a7b5409e7` |
 | ETH/USD | `2026-12-20T21:00` | $1,536.33 | 93.3% | `c1f09f6f8e5ba3` | `83d19b8ee784f9` |
 | BTC/USD | `2026-12-21T01:00` | $46,058.57 | 91.0% | `b5187bde6d924c` | `8341e6742d977a` |
 | ETH/USD | `2026-12-21T01:00` | $1,518.29 | 93.2% | `316a427a6f6e0d` | `5720095707175d` |
+| BTC/USD | `2026-12-21T07:00` | $45,939.57 | 91.2% | `30381e9291e8c1` | `b1d2fc5362f40c` |
+| ETH/USD | `2026-12-21T07:00` | $1,523.00 | 94.4% | `aab5b2a627b95e` | `d6c1e7fc333de2` |
 
 ## Independent Cryptographic Verification
 
