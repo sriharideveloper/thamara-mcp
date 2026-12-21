@@ -1,30 +1,29 @@
 <div align="center">
 
-# Thamara Risk Oracle — Shareable Brand & Benchmark Assets
+# Thamara Risk Oracle — Editorial Brand & Benchmark Kit
 
-Public, MIT-licensed editorial charts and social graphics generated from **verified, reproducible benchmark data** (zero private weights or synthetic claims).
+2× Retina (`device-scale-factor=2`) editorial graphics rendered natively in Chromium using Thamara's live typography (**`Newsreader`**, **`Plus Jakarta Sans`**, **`JetBrains Mono`**) and verified benchmark outputs (zero private weights, zero fabricated claims).
 
 </div>
 
-| Asset | Formats | Dimensions | Best For |
-|---|---|---|---|
-| **Social Preview Card** | [`thamara-social-card.png`](./thamara-social-card.png) | `1200 × 630` | X/Twitter, LinkedIn, Discord, Telegram, GitHub OG |
-| **13-Model World Leaderboard** | [`PNG`](./thamara-world-leaderboard.png) · [`SVG`](./thamara-world-leaderboard.svg) | `2272 × 1424` | READMEs, technical write-ups, launch posts |
-| **Calibration vs AUC Map** | [`PNG`](./thamara-calibration-map.png) · [`SVG`](./thamara-calibration-map.svg) | `2016 × 1312` | Explaining why calibration beats raw AUC |
-| **Multi-Asset vs GARCH(1,1)** | [`PNG`](./thamara-multi-asset-garch.png) · [`SVG`](./thamara-multi-asset-garch.svg) | `2112 × 1152` | Quant & vault diligence decks (`6/7` wins, honest `eq1d` gap) |
-| **Agent & Vault Architecture** | [`PNG`](./thamara-architecture-flow.png) · [`SVG`](./thamara-architecture-flow.svg) | `2304 × 1088` | Docs, onboarding guides, integration proposals |
-
-## Brand Palette
-
-| Role | Hex | Usage |
+| Asset | Dimensions (2× Retina) | Best For |
 |---|---|---|
-| Canvas Ivory | `#FCF7F9` | Page & chart background |
-| Card White | `#FFFFFF` | Plot panels & containers |
-| Lotus Rose (Primary) | `#B42C5C` | Live `v18b R1` highlights, CTAs, links |
-| Blush Highlight | `#F8E3EB` | Active row tint & ideal-zone band |
-| Deep Ink | `#24131C` | Headlines & primary body copy |
-| Proof Sage | `#1B7F62` | Verified outputs & OpenTimestamps accents |
+| [`thamara-social-card.png`](./thamara-social-card.png) | `2400 × 1260` | X/Twitter, LinkedIn, Discord, Telegram, GitHub OG |
+| [`thamara-world-leaderboard.png`](./thamara-world-leaderboard.png) | `2560 × 1620` | READMEs, technical write-ups, launch posts |
+| [`thamara-calibration-map.png`](./thamara-calibration-map.png) | `2480 × 1520` | Explaining why calibration beats raw AUC |
+| [`thamara-multi-asset-garch.png`](./thamara-multi-asset-garch.png) | `2480 × 1360` | Quant & vault diligence decks (`6/7` wins, honest `eq1d` gap) |
+| [`thamara-architecture-flow.png`](./thamara-architecture-flow.png) | `2640 × 1300` | Docs, onboarding guides, integration proposals |
 
-## Attribution & Usage
+## Typography & Color System
 
-All figures correspond to the frozen `N = 1,000` benchmark (`SHA-256: 1623b2fa…08f3`) and Kaggle `2×T4` multi-asset validation (`sriharithebest/thamara-v18-cal`). Free to embed in reviews, benchmarks, MCP directories, and integration docs with a link back to [`https://thamara.onrender.com`](https://thamara.onrender.com).
+| Role | Value | Usage |
+|---|---|---|
+| Display Serif | `Newsreader` (400/500 + italic) | Headlines & editorial callouts |
+| UI Sans | `Plus Jakarta Sans` (400/500/600) | Subtitles, labels & body copy |
+| Tabular Mono | `JetBrains Mono` (400/500/600) | Metric columns, hashes & endpoints |
+| Paper / Blush | `#FFFFFF` / `#FDF1F6` | Light canvas & active row tint |
+| Lotus Rose | `#B42C5C` | Live `v18b R1` highlights & links |
+| Deep Ink | `#1B1015` | Primary ink & rule anchors |
+| Proof Sage | `#196F55` | Verified outputs & OpenTimestamps |
+
+All figures correspond to the frozen `N = 1,000` benchmark (`SHA-256: 1623b2fa…08f3`) and Kaggle `2×T4` multi-asset validation (`sriharithebest/thamara-v18-cal`). Free to embed in reviews, directories, and integration docs with a link back to [`https://thamara.onrender.com`](https://thamara.onrender.com).

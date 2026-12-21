@@ -159,7 +159,7 @@ node examples/bot_guardrail.mjs    # Node 18+ equivalent
 - **Zero-Dep SDKs:** [`sdk/thamara.py`](./sdk/thamara.py) · [`sdk/thamara.mjs`](./sdk/thamara.mjs)
 - **Institutional Vault & `skfolio` Sandbox Kit:** [`integrations/orion-skfolio/`](./integrations/orion-skfolio/README.md) — `fit`/`predict`/`transform` adapter, salted HMAC-SHA256 privacy-preserving attestations, fail-closed crash circuit-breakers, and walk-forward `skfolio` / `scipy` Min-CVaR LP benchmark.
 - **API-Only Independent Evaluator Adapters:** [`submissions/evaluators/`](./submissions/evaluators/README.md) — zero-weights wrappers for `SalesforceAIResearch/gift-eval` and `autogluon/fev` (`fev-bench`).
-- **Shareable Brand Assets (PNG + Vector SVG):** [`assets/README.md`](./assets/README.md).
+- **Shareable Editorial Brand Assets (2× Retina PNG):** [`assets/README.md`](./assets/README.md).
 
 ---
 
