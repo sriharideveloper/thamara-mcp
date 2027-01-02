@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2027-01-01T10:06:44+00:00",
+  "updated_utc": "2027-01-02T09:31:48+00:00",
   "broker_environment": "alpaca_paper",
   "account": {
     "status": "ACTIVE",
@@ -11,7 +11,7 @@
     "cash_weight_pct": 37.07,
     "long_market_value": 62238.49,
     "short_market_value": 0.0,
-    "buying_power": 130626.95,
+    "buying_power": 125677.69,
     "trading_blocked": false,
     "account_blocked": false
   },
@@ -205,8 +205,8 @@
     }
   ],
   "n_total_fills": 70,
-  "added_fills": 2,
-  "n_equity_snapshots": 15,
+  "added_fills": 0,
+  "n_equity_snapshots": 16,
   "history": {
     "n_days": 22,
     "start_equity": 100422.3,
@@ -307,13 +307,13 @@
     ]
   },
   "chain_ok": true,
-  "chain_detail": "verified 15 chained records",
+  "chain_detail": "verified 16 chained records",
   "ots": {
     "enabled": true,
-    "target": "2027-01-01_receipt.json",
+    "target": "2027-01-02_receipt.json",
     "stamped": true,
-    "proof_file": "2027-01-01_receipt.json.ots",
-    "upgraded": 14,
+    "proof_file": "2027-01-02_receipt.json.ots",
+    "upgraded": 15,
     "errors": []
   }
 }
